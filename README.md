@@ -2,10 +2,14 @@
 
 Paket ini HANYA resep: Dockerfile + docker-compose. Aplikasi e-Rapor TIDAK
 disertakan dan tidak boleh disebarluaskan ulang. Tiap sekolah mengunduh Full
-Installer resmi dari portal Direktorat SMA sendiri.
+Installer resmi dari portal Direktorat SMA sendiri:
+https://sma.kemendikdasmen.go.id/erapor
+(Full Installer e-Rapor SMA versi terbaru ada di halaman itu, beserta updater
+ dan dokumentasi/panduan resminya.)
 
 ## Langkah
-1. Unduh Full Installer e-Rapor SMA resmi, ekstrak isinya (innoextract di Linux).
+1. Unduh Full Installer e-Rapor SMA resmi dari
+   https://sma.kemendikdasmen.go.id/erapor lalu ekstrak isinya (innoextract di Linux).
 2. Salin folder `wwwroot` hasil ekstrak ke folder ini (sejajar Dockerfile).
 3. Ambil dump database awal dari folder `temp` installer.
 4. Isi POSTGRES_PASSWORD di docker-compose.yml dengan password database dari
