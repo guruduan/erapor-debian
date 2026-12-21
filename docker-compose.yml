@@ -1,0 +1,22 @@
+services:
+  erapor-db:
+    image: postgres:14
+    container_name: erapor-db
+    restart: unless-stopped
+    environment:
+      # Isi dengan password database dari berkas konfigurasi bawaan installer resmi
+      POSTGRES_PASSWORD: "GANTI_DENGAN_PASSWORD_DARI_INSTALLER"
+    ports:
+      - "127.0.0.1:54945:5432"
+    volumes:
+      - erapor-dbdata:/var/lib/postgresql/data
+  erapor-app:
+    build: .
+    image: erapor-php:8.2
+    container_name: erapor-app
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./wwwroot:/var/www/erapor
+volumes:
+  erapor-dbdata:
