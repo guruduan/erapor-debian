@@ -1,0 +1,6 @@
+# Aplikasi e-Rapor TIDAK boleh ikut ter-commit
+wwwroot/
+ekstrak/
+dump-awal.sql
+*.exe
+*.xsp
