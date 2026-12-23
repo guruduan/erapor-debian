@@ -4,3 +4,4 @@ ekstrak/
 dump-awal.sql
 *.exe
 *.xsp
+.env

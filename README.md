@@ -12,7 +12,8 @@ https://sma.kemendikdasmen.go.id/erapor
    https://sma.kemendikdasmen.go.id/erapor lalu ekstrak isinya (innoextract di Linux).
 2. Salin folder `wwwroot` hasil ekstrak ke folder ini (sejajar Dockerfile).
 3. Ambil dump database awal dari folder `temp` installer.
-4. Isi POSTGRES_PASSWORD di docker-compose.yml dengan password database dari
+4. Isi POSTGRES_PASSWORD di berkas `.env` (jangan di docker-compose.yml,
+   supaya password tidak ikut ter-commit) dengan password database dari
    berkas konfigurasi bawaan installer.
 5. `docker compose up -d --build`
 6. Buat database dan impor dump awal:
@@ -40,4 +41,5 @@ Unduh Full Installer resmi, lalu:
 Skrip mengekstrak installer, menyalin wwwroot + dump awal, mengisi password
 database dari konfigurasi installer, build + menyalakan container, membuat
 database, mengatur izin folder, menulis konfigurasi nginx, dan menguji login.
-Database yang sudah ada tidak ditimpa, aman dijalankan ulang.
+Database yang sudah ada tidak ditimpa dan folder unggahan lama dipertahankan,
+aman dijalankan ulang. Password database disimpan skrip di `.env`.

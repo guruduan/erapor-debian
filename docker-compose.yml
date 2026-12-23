@@ -4,8 +4,8 @@ services:
     container_name: erapor-db
     restart: unless-stopped
     environment:
-      # Isi dengan password database dari berkas konfigurasi bawaan installer resmi
-      POSTGRES_PASSWORD: "GANTI_DENGAN_PASSWORD_DARI_INSTALLER"
+      # Diisi pasang.sh ke berkas .env (tidak ter-commit) dari konfigurasi installer resmi
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Jalankan pasang.sh dulu, atau isi POSTGRES_PASSWORD di berkas .env}"
     ports:
       - "127.0.0.1:54945:5432"
     volumes:
